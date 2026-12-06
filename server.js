@@ -517,6 +517,19 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-    console.log(`YT Clipper running -> http://localhost:${PORT}`);
+    const url = `http://localhost:${PORT}`;
+    console.log(`YT Clipper running -> ${url}`);
     console.log(`Files are saved in: ${OUT_DIR}`)
+
+    const [command, args] = process.platform === "darwin"
+        ? ["open", [url]]
+        : process.platform === "win32"
+            ? ["cmd", ["/c", "start", "", url]]
+            : ["xdg-open", [url]];
+    const browser = spawn(command, args, {detached: true, stdio: "ignore"});
+    browser.once("error", (err) => {
+        console.warn(`Could not open a browser automatically: ${err.message}`);
+        console.warn(`Open ${url} in your browser.`);
+    });
+    browser.unref();
 })

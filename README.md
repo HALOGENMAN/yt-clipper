@@ -47,7 +47,7 @@ From Terminal, start the app with its full path:
 /Users/shayak159/code/youtube_video_downloader/yt-clipper
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser. Keep the Terminal window open while using the app. Press **Control-C** in that window to stop the server.
+The app opens [http://localhost:3000](http://localhost:3000) in your default browser. Keep the Terminal window open while using the app. Press **Control-C** in that window to stop the server. If no browser opens automatically, open the URL above manually.
 
 ## Add the launcher to your PATH
 
@@ -81,7 +81,7 @@ Alternatively, run the server directly:
 node .\server.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. Keep the PowerShell window open while using the app. Press **Ctrl+C** to stop the server.
+The app opens [http://localhost:3000](http://localhost:3000) in your default browser. Keep the PowerShell window open while using the app. Press **Ctrl+C** to stop the server. If no browser opens automatically, open the URL above manually.
 
 #### Add the launcher to your Windows PATH
 
